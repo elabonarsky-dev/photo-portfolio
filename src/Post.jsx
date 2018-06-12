@@ -32,7 +32,7 @@ class Post extends React.Component {
       });
   } 
 
-  _toggleDisplay(event) {
+  _showAllPosts(event) {
     event.preventDefault();
     this.props.clickImage(this.props.id);
     this.setState({showFullImage: !this.state.showFullImage}); 
@@ -44,31 +44,11 @@ class Post extends React.Component {
 
   render() {
     
-    let imgTag = "";
-    let title = "";
-
-    if(this.props.context == "thumbnail") {
-      title = <div className="post-title-multiple"><a href="#" onClick={this._toggleDisplay.bind(this)}>{this.props.title}</a></div>;
-      if(this.state.showFullImage) {
-        imgTag = <div className="post-image"><img src={this.state.fullImageUrl} /></div>;
-      }
-      else {
-        imgTag = <div className="post-image"><img src={this.state.thumbnailUrl} /></div>;
-      }
-    }
-    else if(this.props.context == "category-image") {
-      title = "";
-      imgTag = <div className="post-image"><img src={this.state.thumbnailUrl} /></div>;
-    }
-    else {
-      title = <div className="post-title-single"><a href="#" onClick={this._toggleDisplay.bind(this)}>{this.props.title}</a></div>;
-      imgTag = <div className="post-image"><img src={this.state.fullImageUrl} /></div>;
-    }
+    let divStyle = {backgroundImage: "url(" + this.state.fullImageUrl + ")", backgroundRepeat: "no-repeat", backgroundPosition: "center center", backgroundSize: "auto 100%"};
+    let classList = "post single-post";
 
     return(
-      <div className="post">
-        {title}
-        {imgTag}         
+      <div className={classList} style={divStyle} onClick={this._showAllPosts.bind(this)}>
       </div>
     );
 
