@@ -4,7 +4,7 @@ import { MemoryRouter } from 'react-router-dom';
 import Menu from '../components/Menu/Menu';
 import stateStore from '../StateStore/store';
 
-test('CategoryThumbnail displays', async () => {
+test('Menu displays', async () => {
     const store = new stateStore();
     let component;
     let tree;
