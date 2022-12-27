@@ -7,7 +7,7 @@ import stateStore from '../StateStore/store';
 const direction = 'previous';
 const postId = 35;
 
-test('PostFooter displays', () => {
+test('PostNavigationArrow displays', () => {
   const store = new stateStore();
   let component;
   let tree;
